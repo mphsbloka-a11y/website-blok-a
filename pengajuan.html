@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengajuan Surat - Blok A MPHS</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .pengajuan-page {
+      max-width: 850px;
+      margin: 50px auto;
+      padding: 0 20px 60px;
+    }
+
+    .pengajuan-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .pengajuan-heading h1 {
+      margin-bottom: 10px;
+    }
+
+    .pengajuan-heading p {
+      color: #777;
+    }
+
+    .pengajuan-card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.07);
+    }
+
+    .pengajuan-section {
+      margin-bottom: 28px;
+    }
+
+    .pengajuan-section h2 {
+      font-size: 19px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .pengajuan-field {
+      margin-bottom: 17px;
+    }
+
+    .pengajuan-field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .pengajuan-field input,
+    .pengajuan-field select,
+    .pengajuan-field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d6d6d6;
+      border-radius: 8px;
+      font-size: 15px;
+      box-sizing: border-box;
+      background: #fff;
+    }
+
+    .pengajuan-field textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .pengajuan-field input:focus,
+    .pengajuan-field select:focus,
+    .pengajuan-field textarea:focus {
+      outline: none;
+      border-color: #25834a;
+    }
+
+    .pengajuan-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .pengajuan-note {
+      background: #f1f8f3;
+      border-left: 4px solid #25834a;
+      padding: 13px 15px;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .pengajuan-submit {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: #25834a;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pengajuan-submit:hover {
+      background: #1c683a;
+    }
+
+    .pengajuan-back {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #25834a;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .pengajuan-required {
+      color: #d93025;
+    }
+
+    .pengajuan-hidden {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .pengajuan-card {
+        padding: 20px 16px;
+      }
+
+      .pengajuan-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .pengajuan-page {
+        margin-top: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Beranda Blok A">
+      <img
+        class="brand-logo"
+        src="logo-blok-a.webp"
+        alt="Logo Blok A MPHS">
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Buka menu"
+      aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="nav" id="navMenu">
+      <a href="index.html">Beranda</a>
+      <a href="index.html#profil">Profil</a>
+      <a href="index.html#layanan">Layanan</a>
+      <a href="index.html#informasi">Informasi</a>
+      <a href="index.html#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <main class="pengajuan-page">
+
+    <a href="index.html" class="pengajuan-back">
+      ← Kembali ke Beranda
+    </a>
+
+    <div class="pengajuan-heading">
+      <h1>Pengajuan Surat</h1>
+      <p>
+        Layanan administrasi surat Pengurus Blok A
+        Mutiara Puri Harmoni Sepatan.
+      </p>
+    </div>
+
+    <div class="pengajuan-note">
+      Pastikan seluruh data yang dimasukkan sudah benar.
+      Setelah pengajuan berhasil diproses, tautan unduhan
+      surat PDF akan ditampilkan.
+    </div>
+
+    <form id="formPengajuan" class="pengajuan-card">
+
+      <section class="pengajuan-section">
+        <h2>1. Jenis Pengajuan</h2>
+
+        <div class="pengajuan-field">
+          <label for="jenisSurat">
+            Jenis Surat <span class="pengajuan-required">*</span>
+          </label>
+
+          <select id="jenisSurat" name="jenisSurat" required>
+            <option value="">-- Pilih Jenis Surat --</option>
+            <option value="Surat Keterangan">Surat Keterangan</option>
+            <option value="Surat Pengantar">Surat Pengantar</option>
+          </select>
+        </div>
+
+        <div id="pilihanKeterangan" class="pengajuan-field pengajuan-hidden">
+          <label for="jenisKeterangan">
+            Jenis Keterangan <span class="pengajuan-required">*</span>
+          </label>
+
+          <select id="jenisKeterangan" name="jenisKeterangan">
+            <option value="">-- Pilih Keterangan --</option>
+            <option value="Domisili">Domisili</option>
+            <option value="Warga">Warga</option>
+            <option value="Belum Menikah">Belum Menikah</option>
+            <option value="Usaha">Usaha</option>
+            <option value="Penghasilan">Penghasilan</option>
+            <option value="Tempat Tinggal">Tempat Tinggal</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+
+        <div id="pilihanPengantar" class="pengajuan-field pengajuan-hidden">
+          <label for="keperluan">
+            Keperluan Surat <span class="pengajuan-required">*</span>
+          </label>
+
+          <select id="keperluan" name="keperluan">
+            <option value="">-- Pilih Keperluan --</option>
+            <option value="KTP">Pembuatan / Perubahan KTP</option>
+            <option value="KK">Pembuatan / Perubahan KK</option>
+            <option value="Akta Kelahiran">Akta Kelahiran</option>
+            <option value="Akta Kematian">Akta Kematian</option>
+            <option value="Pindah Domisili">Pindah Domisili</option>
+            <option value="Datang Domisili">Datang Domisili</option>
+            <option value="Surat Nikah">Administrasi Surat Nikah</option>
+            <option value="SKCK">SKCK</option>
+            <option value="Administrasi Lainnya">Administrasi Lainnya</option>
+          </select>
+        </div>
+
+        <div id="keteranganLainnya" class="pengajuan-field pengajuan-hidden">
+          <label for="detailKeterangan">
+            Jelaskan Keterangan
+          </label>
+          <textarea
+            id="detailKeterangan"
+            name="detailKeterangan"
+            placeholder="Tuliskan keterangan yang dibutuhkan..."></textarea>
+        </div>
+
+        <div id="keperluanLainnya" class="pengajuan-field pengajuan-hidden">
+          <label for="detailKeperluan">
+            Jelaskan Keperluan
+          </label>
+          <textarea
+            id="detailKeperluan"
+            name="detailKeperluan"
+            placeholder="Tuliskan keperluan surat..."></textarea>
+        </div>
+      </section>
+
+      <section class="pengajuan-section">
+        <h2>2. Identitas Pemohon</h2>
+
+        <div id="fieldNIK" class="pengajuan-field pengajuan-hidden">
+          <label for="nik">
+            NIK <span class="pengajuan-required">*</span>
+          </label>
+          <input
+            type="text"
+            id="nik"
+            name="nik"
+            inputmode="numeric"
+            maxlength="16"
+            pattern="[0-9]{16}"
+            placeholder="Masukkan 16 digit NIK">
+        </div>
+
+        <div class="pengajuan-field">
+          <label for="nama">
+            Nama Lengkap <span class="pengajuan-required">*</span>
+          </label>
+          <input
+            type="text"
+            id="nama"
+            name="nama"
+            placeholder="Sesuai identitas"
+            required>
+        </div>
+
+        <div class="pengajuan-grid">
+          <div class="pengajuan-field">
+            <label for="tempatLahir">
+              Tempat Lahir <span class="pengajuan-required">*</span>
+            </label>
+            <input
+              type="text"
+              id="tempatLahir"
+              name="tempatLahir"
+              required>
+          </div>
+
+          <div class="pengajuan-field">
+            <label for="tanggalLahir">
+              Tanggal Lahir <span class="pengajuan-required">*</span>
+            </label>
+            <input
+              type="date"
+              id="tanggalLahir"
+              name="tanggalLahir"
+              required>
+          </div>
+        </div>
+
+        <div class="pengajuan-grid">
+          <div class="pengajuan-field">
+            <label for="jenisKelamin">
+              Jenis Kelamin <span class="pengajuan-required">*</span>
+            </label>
+            <select id="jenisKelamin" name="jenisKelamin" required>
+              <option value="">-- Pilih --</option>
+              <option value="Laki-laki">Laki-laki</option>
+              <option value="Perempuan">Perempuan</option>
+            </select>
+          </div>
+
+          <div class="pengajuan-field">
+            <label for="statusPerkawinan">
+              Status Perkawinan <span class="pengajuan-required">*</span>
+            </label>
+            <select id="statusPerkawinan" name="statusPerkawinan" required>
+              <option value="">-- Pilih --</option>
+              <option value="Belum Kawin">Belum Kawin</option>
+              <option value="Kawin">Kawin</option>
+              <option value="Cerai Hidup">Cerai Hidup</option>
+              <option value="Cerai Mati">Cerai Mati</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pengajuan-grid">
+          <div class="pengajuan-field">
+            <label for="wargaNegara">
+              Warga Negara <span class="pengajuan-required">*</span>
+            </label>
+            <select id="wargaNegara" name="wargaNegara" required>
+              <option value="">-- Pilih --</option>
+              <option value="WNI">WNI</option>
+              <option value="WNA">WNA</option>
+            </select>
+          </div>
+
+          <div class="pengajuan-field">
+            <label for="agama">
+              Agama <span class="pengajuan-required">*</span>
+            </label>
+            <select id="agama" name="agama" required>
+              <option value="">-- Pilih --</option>
+              <option value="Islam">Islam</option>
+              <option value="Kristen">Kristen</option>
+              <option value="Katolik">Katolik</option>
+              <option value="Hindu">Hindu</option>
+              <option value="Buddha">Buddha</option>
+              <option value="Konghucu">Konghucu</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pengajuan-field">
+          <label for="pendidikan">
+            Pendidikan Terakhir <span class="pengajuan-required">*</span>
+          </label>
+          <select id="pendidikan" name="pendidikan" required>
+            <option value="">-- Pilih --</option>
+            <option value="Tidak Sekolah">Tidak Sekolah</option>
+            <option value="SD">SD</option>
+            <option value="SMP">SMP</option>
+            <option value="SMA/SMK">SMA/SMK</option>
+            <option value="Diploma">Diploma</option>
+            <option value="S1">S1</option>
+            <option value="S2">S2</option>
+            <option value="S3">S3</option>
+          </select>
+        </div>
+
+        <div class="pengajuan-field">
+          <label for="alamat">
+            Alamat Lengkap <span class="pengajuan-required">*</span>
+          </label>
+          <textarea
+            id="alamat"
+            name="alamat"
+            placeholder="Contoh: Jl. Alamanda 1, Blok A..."
+            required></textarea>
+        </div>
+      </section>
+
+      <button type="submit" class="pengajuan-submit">
+        Kirim Pengajuan
+      </button>
+
+      <p style="font-size:13px;color:#777;text-align:center;margin-top:15px;">
+        Dengan mengirim pengajuan, pemohon menyatakan bahwa
+        data yang diberikan sudah benar.
+      </p>
+
+    </form>
+  </main>
+
+  <script>
+    const jenisSurat = document.getElementById("jenisSurat");
+
+    const pilihanKeterangan = document.getElementById("pilihanKeterangan");
+    const pilihanPengantar = document.getElementById("pilihanPengantar");
+    const fieldNIK = document.getElementById("fieldNIK");
+
+    const jenisKeterangan = document.getElementById("jenisKeterangan");
+    const keperluan = document.getElementById("keperluan");
+    const nik = document.getElementById("nik");
+
+    const keteranganLainnya = document.getElementById("keteranganLainnya");
+    const keperluanLainnya = document.getElementById("keperluanLainnya");
+
+    const detailKeterangan = document.getElementById("detailKeterangan");
+    const detailKeperluan = document.getElementById("detailKeperluan");
+
+    function tampilkanField(element, tampil) {
+      element.classList.toggle("pengajuan-hidden", !tampil);
+    }
+
+    jenisSurat.addEventListener("change", function () {
+      const pilihan = this.value;
+
+      tampilkanField(pilihanKeterangan, pilihan === "Surat Keterangan");
+      tampilkanField(pilihanPengantar, pilihan === "Surat Pengantar");
+      tampilkanField(fieldNIK, pilihan === "Surat Pengantar");
+
+      jenisKeterangan.required = pilihan === "Surat Keterangan";
+      keperluan.required = pilihan === "Surat Pengantar";
+      nik.required = pilihan === "Surat Pengantar";
+
+      if (pilihan !== "Surat Pengantar") nik.value = "";
+      if (pilihan !== "Surat Keterangan") jenisKeterangan.value = "";
+      if (pilihan !== "Surat Pengantar") keperluan.value = "";
+
+      tampilkanField(keteranganLainnya, false);
+      tampilkanField(keperluanLainnya, false);
+      detailKeterangan.required = false;
+      detailKeperluan.required = false;
+    });
+
+    jenisKeterangan.addEventListener("change", function () {
+      const lainnya = this.value === "Lainnya";
+      tampilkanField(keteranganLainnya, lainnya);
+      detailKeterangan.required = lainnya;
+    });
+
+    keperluan.addEventListener("change", function () {
+      const lainnya = this.value === "Administrasi Lainnya";
+      tampilkanField(keperluanLainnya, lainnya);
+      detailKeperluan.required = lainnya;
+    });
+
+    document.getElementById("formPengajuan").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      alert(
+        "Tampilan formulir sudah siap. Sistem pengiriman surat belum dihubungkan ke Apps Script."
+      );
+    });
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
