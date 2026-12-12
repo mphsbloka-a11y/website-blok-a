@@ -291,28 +291,27 @@
 
 </div>
 
+
 <script>
   const calendar = document.getElementById("calendar");
   const monthYear = document.getElementById("monthYear");
-  const eventDetail = document.getElementById("eventDetail");
   const detailTitle = document.getElementById("detailTitle");
   const eventList = document.getElementById("eventList");
 
+  const monthSelect = document.getElementById("monthSelect");
+  const yearSelect = document.getElementById("yearSelect");
+
   const today = new Date();
-let currentMonth = today.getMonth();
-let currentYear = today.getFullYear();
-let selectedDate = null;
+  let currentMonth = today.getMonth();
+  let currentYear = today.getFullYear();
 
-const monthSelect = document.getElementById("monthSelect");
-const yearSelect = document.getElementById("yearSelect");
-
-// Pilihan tahun
-for (let year = 2000; year <= 2100; year++) {
-  const option = document.createElement("option");
-  option.value = year;
-  option.textContent = year;
-  yearSelect.appendChild(option);
-}
+  // Pilihan tahun
+  for (let year = 2000; year <= 2100; year++) {
+    const option = document.createElement("option");
+    option.value = year;
+    option.textContent = year;
+    yearSelect.appendChild(option);
+  }
 
   // Contoh agenda sementara
   const events = {
@@ -343,8 +342,9 @@ for (let year = 2000; year <= 2100; year++) {
 
     monthYear.textContent =
       monthNames[currentMonth] + " " + currentYear;
+
     monthSelect.value = currentMonth;
-yearSelect.value = currentYear;
+    yearSelect.value = currentYear;
 
     const days = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
 
@@ -379,99 +379,120 @@ yearSelect.value = currentYear;
         dayEl.classList.add("today");
       }
 
-      if (selectedDate === key) {
-        dayEl.classList.add("selected");
-      }
-
       const number = document.createElement("div");
       number.className = "date-number";
       number.textContent = day;
       dayEl.appendChild(number);
 
-     if (dayEvents.length > 0) {
-  dayEl.classList.add("has-event");
-}
-
-dayEl.addEventListener("click", () => {
-  selectedDate = key;
-  renderCalendar();
-});
+      if (dayEvents.length > 0) {
+        dayEl.classList.add("has-event");
+      }
 
       calendar.appendChild(dayEl);
     }
+
+    renderEventList();
   }
 
-  
-function renderEventList() {
-  const monthPrefix =
-    currentYear + "-" +
-    String(currentMonth + 1).padStart(2, "0");
+  function renderEventList() {
+    const monthPrefix =
+      currentYear + "-" +
+      String(currentMonth + 1).padStart(2, "0");
 
-  const monthlyEvents = Object.keys(events)
-    .filter(key => key.startsWith(monthPrefix))
-    .sort();
+    const monthlyEvents = Object.keys(events)
+      .filter(key => key.startsWith(monthPrefix))
+      .sort();
 
-  eventList.innerHTML = "";
+    eventList.innerHTML = "";
 
-  detailTitle.textContent =
-    "Agenda Kegiatan — " + monthNames[currentMonth] +
-    " " + currentYear;
-
-  if (monthlyEvents.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "empty-message";
-    empty.textContent = "Belum ada kegiatan pada bulan ini.";
-    eventList.appendChild(empty);
-    return;
-  }
-
-  monthlyEvents.forEach(key => {
-    const dateParts = key.split("-");
-    const day = Number(dateParts[2]);
-
-    const dateLabel = day + " " +
+    detailTitle.textContent =
+      "Agenda Kegiatan — " +
       monthNames[currentMonth] + " " + currentYear;
 
-    events[key].forEach(event => {
-      const item = document.createElement("div");
-      item.className = "event-item";
+    if (monthlyEvents.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "empty-message";
+      empty.textContent = "Belum ada kegiatan pada bulan ini.";
+      eventList.appendChild(empty);
+      return;
+    }
 
-      const date = document.createElement("small");
-      date.textContent = dateLabel;
+    monthlyEvents.forEach(key => {
+      const day = Number(key.split("-")[2]);
 
-      const title = document.createElement("strong");
-      title.textContent = event.title;
+      const dateLabel =
+        day + " " + monthNames[currentMonth] + " " + currentYear;
 
-      const time = document.createElement("small");
-      time.textContent = "Waktu: " + event.time;
+      events[key].forEach(event => {
+        const item = document.createElement("div");
+        item.className = "event-item";
 
-      const location = document.createElement("small");
-      location.textContent = "Lokasi: " + event.location;
+        const date = document.createElement("small");
+        date.textContent = dateLabel;
 
-      const status = document.createElement("small");
-      status.textContent = "Status: " + event.status;
+        const title = document.createElement("strong");
+        title.textContent = event.title;
 
-      item.append(date, title, time, location, status);
-      eventList.appendChild(item);
+        const time = document.createElement("small");
+        time.textContent = "Waktu: " + event.time;
+
+        const location = document.createElement("small");
+        location.textContent = "Lokasi: " + event.location;
+
+        const status = document.createElement("small");
+        status.textContent = "Status: " + event.status;
+
+        item.append(date, title, time, location, status);
+        eventList.appendChild(item);
+      });
     });
+  }
+
+  // Tombol bulan sebelumnya
+  document.getElementById("prevMonth").addEventListener("click", () => {
+    currentMonth--;
+
+    if (currentMonth < 0) {
+      currentMonth = 11;
+      currentYear--;
+    }
+
+    renderCalendar();
   });
-}
 
-function resetDetail() {
-  eventDetail.innerHTML = "";
+  // Tombol bulan berikutnya
+  document.getElementById("nextMonth").addEventListener("click", () => {
+    currentMonth++;
 
-  detailTitle.textContent = "Detail Kegiatan";
-  eventDetail.appendChild(detailTitle);
+    if (currentMonth > 11) {
+      currentMonth = 0;
+      currentYear++;
+    }
 
-  const empty = document.createElement("p");
-  empty.className = "empty-message";
-  empty.textContent =
-    "Pilih tanggal pada kalender untuk melihat agenda.";
+    renderCalendar();
+  });
 
-  eventDetail.appendChild(empty);
-}
+  // Tombol Hari Ini
+  document.getElementById("todayBtn").addEventListener("click", () => {
+    currentMonth = today.getMonth();
+    currentYear = today.getFullYear();
+    renderCalendar();
+  });
+
+  // Dropdown bulan
+  monthSelect.addEventListener("change", () => {
+    currentMonth = Number(monthSelect.value);
+    renderCalendar();
+  });
+
+  // Dropdown tahun
+  yearSelect.addEventListener("change", () => {
+    currentYear = Number(yearSelect.value);
+    renderCalendar();
+  });
+
+  // Tampilkan kalender pertama kali
   renderCalendar();
-  renderEventList();
 </script>
 
 </body>
