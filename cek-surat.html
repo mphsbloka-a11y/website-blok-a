@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cek / Unduh Surat - Blok A MPHS</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #263238;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 70px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .deskripsi {
+      text-align: center;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      margin-bottom: 15px;
+    }
+
+    button, .tombol-unduh {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: #176b4d;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #hasil {
+      margin-top: 22px;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .nomor-hasil {
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .tombol-unduh {
+      margin-top: 15px;
+    }
+
+    .pesan-error {
+      color: #c62828;
+    }
+
+    .pesan-sukses {
+      color: #176b4d;
+    }
+
+    .kembali {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: #176b4d;
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 25px auto;
+      }
+
+      .card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+    <section class="card">
+
+      <h1>Cek / Unduh Surat</h1>
+
+      <p class="deskripsi">
+        Masukkan nomor surat yang telah diterima
+        untuk mencari kembali dokumen PDF Anda.
+      </p>
+
+      <form id="formCekSurat">
+
+        <label for="nomorSurat">Nomor Surat</label>
+
+        <input
+          type="text"
+          id="nomorSurat"
+          placeholder="Contoh: 005/SK/BA-MPHS/XII/2026"
+          required
+        >
+
+        <button type="submit" id="tombolCari">
+          Cari Surat
+        </button>
+
+      </form>
+
+      <div id="hasil" aria-live="polite"></div>
+
+      <a href="index.html" class="kembali">
+        ← Kembali ke Beranda
+      </a>
+
+    </section>
+  </main>
+
+</body>
+</html>
