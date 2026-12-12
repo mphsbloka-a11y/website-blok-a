@@ -139,18 +139,14 @@
       margin-bottom: 9px;
     }
 
-    .event-dot {
-      display: block;
-      background: #e5f3e9;
-      color: #176b4d;
-      border-radius: 5px;
-      padding: 4px 5px;
-      font-size: 10px;
-      margin-top: 4px;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
+    .event-indicator {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  margin: 8px auto 0;
+}
 
     .event-detail {
       margin-top: 24px;
@@ -395,25 +391,16 @@ yearSelect.value = currentYear;
       number.textContent = day;
       dayEl.appendChild(number);
 
-      dayEvents.slice(0, 2).forEach(event => {
-        const note = document.createElement("span");
-        note.className = "event-dot";
-        note.textContent = event.title;
-        dayEl.appendChild(note);
-      });
+      if (dayEvents.length > 0) {
+  const dot = document.createElement("span");
+  dot.className = "event-indicator";
+  dayEl.appendChild(dot);
+}
 
-      if (dayEvents.length > 2) {
-        const more = document.createElement("span");
-        more.className = "event-dot";
-        more.textContent = "+" + (dayEvents.length - 2) + " kegiatan";
-        dayEl.appendChild(more);
-      }
-
-      dayEl.addEventListener("click", () => {
-        selectedDate = key;
-        renderCalendar();
-        showEvents(key, day);
-      });
+dayEl.addEventListener("click", () => {
+  selectedDate = key;
+  renderCalendar();
+});
 
       calendar.appendChild(dayEl);
     }
