@@ -559,8 +559,41 @@ function tampilkanHasilPengajuan(response) {
   judul.textContent = "Pengajuan Berhasil!";
   judul.style.color = "green";
 
-  const nomor = document.createElement("p");
-  nomor.textContent = "Nomor Surat: " + response.nomorSurat;
+  
+const nomor = document.createElement("p");
+nomor.style.cssText =
+  "display:flex;align-items:center;justify-content:center;" +
+  "gap:8px;flex-wrap:wrap;";
+
+const teksNomor = document.createElement("span");
+teksNomor.textContent = "Nomor Surat: " + response.nomorSurat;
+
+const tombolSalin = document.createElement("button");
+tombolSalin.type = "button";
+tombolSalin.textContent = "📋";
+tombolSalin.title = "Salin nomor surat";
+tombolSalin.setAttribute("aria-label", "Salin nomor surat");
+tombolSalin.style.cssText =
+  "border:none;background:#f0f0f0;border-radius:6px;" +
+  "padding:5px 9px;cursor:pointer;font-size:16px;";
+
+tombolSalin.addEventListener("click", async function () {
+  try {
+    await navigator.clipboard.writeText(response.nomorSurat);
+    tombolSalin.textContent = "✓";
+    tombolSalin.title = "Nomor surat berhasil disalin";
+
+    setTimeout(function () {
+      tombolSalin.textContent = "📋";
+      tombolSalin.title = "Salin nomor surat";
+    }, 2000);
+  } catch (error) {
+    alert("Gagal menyalin. Silakan salin nomor surat secara manual.");
+  }
+});
+
+nomor.append(teksNomor, tombolSalin);
+
 
   const link = document.createElement("a");
   link.href = response.pdfUrl;
