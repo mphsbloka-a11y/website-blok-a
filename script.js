@@ -19,11 +19,13 @@ if (menuToggle && mainNav) {
 
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
+
 // ===================================
 // AGENDA KEGIATAN BERANDA
 // ===================================
 
 const agendaBeranda = document.getElementById("agendaBeranda");
+const bulanAgenda = document.getElementById("bulanAgenda");
 
 if (agendaBeranda) {
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFkV8WXDqDkrwlN6Ih9LxI5pDDCYrl3lACrCKrALLfZ54rGUEeJzg2qdrmIiJgiSI-Qw/exec";
@@ -34,11 +36,23 @@ if (agendaBeranda) {
     delete window[callbackName];
 
     if (!response || !response.success) {
-      agendaBeranda.textContent = "Gagal memuat agenda kegiatan.";
+      agendaBeranda.textContent = "Gagal memuat agenda.";
       return;
     }
 
     const now = new Date();
+
+    const monthNames = [
+      "Januari", "Februari", "Maret", "April",
+      "Mei", "Juni", "Juli", "Agustus",
+      "September", "Oktober", "November", "Desember"
+    ];
+
+    if (bulanAgenda) {
+      bulanAgenda.textContent =
+        monthNames[now.getMonth()] + " " + now.getFullYear();
+    }
+
     const monthPrefix =
       now.getFullYear() + "-" +
       String(now.getMonth() + 1).padStart(2, "0");
@@ -59,37 +73,18 @@ if (agendaBeranda) {
       const item = document.createElement("div");
       item.className = "agenda-home-item";
 
-      const date = document.createElement("small");
       const parts = event.tanggal.split("-");
+
+      const date = document.createElement("strong");
       date.textContent =
         Number(parts[2]) + " " +
-        ["Januari", "Februari", "Maret", "April",
-         "Mei", "Juni", "Juli", "Agustus",
-         "September", "Oktober", "November", "Desember"][Number(parts[1]) - 1] +
-        " " + parts[0];
+        monthNames[Number(parts[1]) - 1] + " " +
+        parts[0];
 
-      const title = document.createElement("strong");
+      const title = document.createElement("p");
       title.textContent = event.judul;
 
-      const detail = document.createElement("p");
-      detail.textContent =
-        "Waktu: " + (event.waktu || "-") +
-        " | Lokasi: " + (event.lokasi || "-");
-
-      const isDone =
-        event.status === true ||
-        event.status === "Terlaksana";
-
-      const status = document.createElement("small");
-      status.textContent = isDone
-        ? "Terlaksana"
-        : "Belum terlaksana";
-
-      status.className = isDone
-        ? "status-done"
-        : "status-pending";
-
-      item.append(date, title, detail, status);
+      item.append(date, title);
       agendaBeranda.appendChild(item);
     });
   };
