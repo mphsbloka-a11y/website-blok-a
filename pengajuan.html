@@ -485,14 +485,16 @@ iframe.style.display = "none";
 document.body.appendChild(iframe);
 
 
+
 // Menerima hasil dari Apps Script
 window.addEventListener("message", function (event) {
-
-  if (event.source !== iframe.contentWindow) return;
 
   const response = event.data;
 
   if (!response || typeof response.success !== "boolean") return;
+
+  // Pastikan respons sesuai dengan pengajuan yang sedang diproses.
+  if (!response.id || response.id !== idPengajuanAktif) return;
 
   sedangMengirim = false;
   tombolKirim.disabled = false;
@@ -523,8 +525,8 @@ window.addEventListener("message", function (event) {
 
     hasil.append(judul, nomor, link, catatan);
 
-idPengajuanAktif = "";
-    
+    idPengajuanAktif = "";
+
     hasil.scrollIntoView({ behavior: "smooth" });
 
   } else {
@@ -535,7 +537,6 @@ idPengajuanAktif = "";
     hasil.style.color = "red";
   }
 });
-
 
 // Mengirim data formulir ke Apps Script
 form.addEventListener("submit", function (e) {
