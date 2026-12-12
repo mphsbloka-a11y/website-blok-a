@@ -122,15 +122,16 @@
       background: #eef7f1;
     }
 
-    .day.today .date-number {
-      background: #176b4d;
-      color: white;
-      border-radius: 50%;
-      width: 27px;
-      height: 27px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+    .day.today .date-number,
+.day.has-event .date-number {
+       background: #176b4d;
+  color: white;
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
     }
 
     .date-number {
@@ -139,14 +140,7 @@
       margin-bottom: 9px;
     }
 
-    .event-indicator {
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #16a34a;
-  margin: 8px auto 0;
-}
+    
 
     .event-detail {
       margin-top: 24px;
@@ -391,10 +385,8 @@ yearSelect.value = currentYear;
       number.textContent = day;
       dayEl.appendChild(number);
 
-      if (dayEvents.length > 0) {
-  const dot = document.createElement("span");
-  dot.className = "event-indicator";
-  dayEl.appendChild(dot);
+     if (dayEvents.length > 0) {
+  dayEl.classList.add("has-event");
 }
 
 dayEl.addEventListener("click", () => {
