@@ -306,9 +306,20 @@
   const detailTitle = document.getElementById("detailTitle");
 
   const today = new Date();
-  let currentMonth = today.getMonth();
-  let currentYear = today.getFullYear();
-  let selectedDate = null;
+let currentMonth = today.getMonth();
+let currentYear = today.getFullYear();
+let selectedDate = null;
+
+const monthSelect = document.getElementById("monthSelect");
+const yearSelect = document.getElementById("yearSelect");
+
+// Pilihan tahun
+for (let year = 2025; year <= 2040; year++) {
+  const option = document.createElement("option");
+  option.value = year;
+  option.textContent = year;
+  yearSelect.appendChild(option);
+}
 
   // Contoh agenda sementara
   const events = {
@@ -339,6 +350,8 @@
 
     monthYear.textContent =
       monthNames[currentMonth] + " " + currentYear;
+    monthSelect.value = currentMonth;
+yearSelect.value = currentYear;
 
     const days = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
 
@@ -491,7 +504,33 @@
     empty.textContent = "Pilih tanggal pada kalender untuk melihat agenda.";
     eventDetail.append(empty);
   });
+monthSelect.addEventListener("change", () => {
+  currentMonth = Number(monthSelect.value);
+  selectedDate = null;
+  renderCalendar();
+  resetDetail();
+});
 
+yearSelect.addEventListener("change", () => {
+  currentYear = Number(yearSelect.value);
+  selectedDate = null;
+  renderCalendar();
+  resetDetail();
+});
+
+function resetDetail() {
+  eventDetail.innerHTML = "";
+
+  detailTitle.textContent = "Detail Kegiatan";
+  eventDetail.appendChild(detailTitle);
+
+  const empty = document.createElement("p");
+  empty.className = "empty-message";
+  empty.textContent =
+    "Pilih tanggal pada kalender untuk melihat agenda.";
+
+  eventDetail.appendChild(empty);
+}
   renderCalendar();
 </script>
 
