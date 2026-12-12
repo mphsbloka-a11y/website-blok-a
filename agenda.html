@@ -486,7 +486,16 @@
         location.textContent = "Lokasi: " + event.location;
 
         const status = document.createElement("small");
-        status.textContent = "Status: " + event.status;
+
+status.textContent =
+  event.status === "Terlaksana"
+    ? "Status: Terlaksana"
+    : "Status: Belum Terlaksana";
+
+status.className =
+  event.status === "Terlaksana"
+    ? "status-done"
+    : "status-pending";
 
         item.append(date, title, time, location, status);
         eventList.appendChild(item);
