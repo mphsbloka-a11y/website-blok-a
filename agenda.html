@@ -423,14 +423,14 @@
     const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
 
     for (let i = 0; i < firstDay; i++) {
-      const empty = ("div");
+      const empty = document.createElement("div");
       empty.className = "day empty";
       calendar.appendChild(empty);
     }
 
     for (let day = 1; day <= totalDays; day++) {
       const key = dateKey(currentYear, currentMonth, day);
-      const dayEl = ("div");
+      const dayEl = document.createElement("div");
       const dayEvents = events[key] || [];
 
       dayEl.className = "day";
