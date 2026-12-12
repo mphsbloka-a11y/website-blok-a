@@ -156,23 +156,41 @@
     }
 
     .event-item {
-      padding: 12px 0;
-      border-bottom: 1px solid #e0e8e2;
-      line-height: 1.7;
-    }
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #e1ebe4;
+  border-radius: 10px;
+  background: #ffffff;
+  line-height: 1.6;
+}
 
-    .event-item:last-child {
-      border-bottom: none;
-    }
+.event-item:last-child {
+  margin-bottom: 0;
+}
 
-    .event-item strong {
-      display: block;
-      color: #26352e;
-    }
+.event-item strong {
+  display: block;
+  color: #176b4d;
+  font-size: 16px;
+}
 
-    .event-item small {
-      color: #68766e;
-    }
+.event-item small {
+  color: #68766e;
+  font-size: 13px;
+}
+
+.status-done {
+  color: #176b4d !important;
+  font-weight: bold;
+}
+
+.status-pending {
+  color: #b7791f !important;
+  font-weight: bold;
+}
 
     .empty-message {
       color: #7b887f;
@@ -405,14 +423,14 @@
     const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
 
     for (let i = 0; i < firstDay; i++) {
-      const empty = document.createElement("div");
+      const empty = ("div");
       empty.className = "day empty";
       calendar.appendChild(empty);
     }
 
     for (let day = 1; day <= totalDays; day++) {
       const key = dateKey(currentYear, currentMonth, day);
-      const dayEl = document.createElement("div");
+      const dayEl = ("div");
       const dayEvents = events[key] || [];
 
       dayEl.className = "day";
@@ -485,17 +503,19 @@
         const location = document.createElement("small");
         location.textContent = "Lokasi: " + event.location;
 
-        const status = document.createElement("small");
+        const isDone =
+  event.status === true ||
+  event.status === "Terlaksana";
 
-status.textContent =
-  event.status === "Terlaksana"
-    ? "Status: Terlaksana"
-    : "Status: Belum Terlaksana";
+const status = document.createElement("small");
 
-status.className =
-  event.status === "Terlaksana"
-    ? "status-done"
-    : "status-pending";
+status.textContent = isDone
+  ? "Status: Terlaksana"
+  : "Status: Belum Terlaksana";
+
+status.className = isDone
+  ? "status-done"
+  : "status-pending";
 
         item.append(date, title, time, location, status);
         eventList.appendChild(item);
