@@ -122,9 +122,9 @@
       background: #eef7f1;
     }
 
-    .day.today .date-number,
+    /* Tanggal yang memiliki kegiatan */
 .day.has-event .date-number {
-       background: #176b4d;
+  background: #176b4d;
   color: white;
   border-radius: 50%;
   width: 27px;
@@ -132,7 +132,23 @@
   display: flex;
   justify-content: center;
   align-items: center;
-    }
+}
+
+/* Tanggal hari ini */
+.day.today {
+  background: #176b4d;
+  color: white;
+  border-color: #176b4d;
+}
+
+.day.today .date-number {
+  background: transparent;
+  color: white;
+  border-radius: 0;
+  width: auto;
+  height: auto;
+  display: block;
+}
 
     .date-number {
       font-weight: bold;
