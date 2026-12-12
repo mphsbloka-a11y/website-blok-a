@@ -296,6 +296,7 @@
   const monthYear = document.getElementById("monthYear");
   const eventDetail = document.getElementById("eventDetail");
   const detailTitle = document.getElementById("detailTitle");
+  const eventList = document.getElementById("eventList");
 
   const today = new Date();
 let currentMonth = today.getMonth();
@@ -400,26 +401,43 @@ dayEl.addEventListener("click", () => {
     }
   }
 
-  function showEvents(key, day) {
-    const dayEvents = events[key] || [];
+  
+function renderEventList() {
+  const monthPrefix =
+    currentYear + "-" +
+    String(currentMonth + 1).padStart(2, "0");
 
-    detailTitle.textContent =
-      day + " " + monthNames[currentMonth] + " " + currentYear;
+  const monthlyEvents = Object.keys(events)
+    .filter(key => key.startsWith(monthPrefix))
+    .sort();
 
-    eventDetail.innerHTML = "";
-    eventDetail.appendChild(detailTitle);
+  eventList.innerHTML = "";
 
-    if (dayEvents.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "empty-message";
-      empty.textContent = "Belum ada kegiatan pada tanggal ini.";
-      eventDetail.appendChild(empty);
-      return;
-    }
+  detailTitle.textContent =
+    "Agenda Kegiatan — " + monthNames[currentMonth] +
+    " " + currentYear;
 
-    dayEvents.forEach(event => {
+  if (monthlyEvents.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty-message";
+    empty.textContent = "Belum ada kegiatan pada bulan ini.";
+    eventList.appendChild(empty);
+    return;
+  }
+
+  monthlyEvents.forEach(key => {
+    const dateParts = key.split("-");
+    const day = Number(dateParts[2]);
+
+    const dateLabel = day + " " +
+      monthNames[currentMonth] + " " + currentYear;
+
+    events[key].forEach(event => {
       const item = document.createElement("div");
       item.className = "event-item";
+
+      const date = document.createElement("small");
+      date.textContent = dateLabel;
 
       const title = document.createElement("strong");
       title.textContent = event.title;
@@ -428,76 +446,16 @@ dayEl.addEventListener("click", () => {
       time.textContent = "Waktu: " + event.time;
 
       const location = document.createElement("small");
-      location.textContent = " | Lokasi: " + event.location;
+      location.textContent = "Lokasi: " + event.location;
 
       const status = document.createElement("small");
-      status.textContent = " | Status: " + event.status;
+      status.textContent = "Status: " + event.status;
 
-      item.append(title, time, location, status);
-      eventDetail.appendChild(item);
+      item.append(date, title, time, location, status);
+      eventList.appendChild(item);
     });
-  }
-
-  document.getElementById("prevMonth").addEventListener("click", () => {
-    currentMonth--;
-    if (currentMonth < 0) {
-      currentMonth = 11;
-      currentYear--;
-    }
-    selectedDate = null;
-    renderCalendar();
-    eventDetail.innerHTML = "";
-    detailTitle.textContent = "Detail Kegiatan";
-    eventDetail.append(detailTitle);
-    const empty = document.createElement("p");
-    empty.className = "empty-message";
-    empty.textContent = "Pilih tanggal pada kalender untuk melihat agenda.";
-    eventDetail.append(empty);
   });
-
-  document.getElementById("nextMonth").addEventListener("click", () => {
-    currentMonth++;
-    if (currentMonth > 11) {
-      currentMonth = 0;
-      currentYear++;
-    }
-    selectedDate = null;
-    renderCalendar();
-    eventDetail.innerHTML = "";
-    detailTitle.textContent = "Detail Kegiatan";
-    eventDetail.append(detailTitle);
-    const empty = document.createElement("p");
-    empty.className = "empty-message";
-    empty.textContent = "Pilih tanggal pada kalender untuk melihat agenda.";
-    eventDetail.append(empty);
-  });
-
-  document.getElementById("todayBtn").addEventListener("click", () => {
-    currentMonth = today.getMonth();
-    currentYear = today.getFullYear();
-    selectedDate = null;
-    renderCalendar();
-    eventDetail.innerHTML = "";
-    detailTitle.textContent = "Detail Kegiatan";
-    eventDetail.append(detailTitle);
-    const empty = document.createElement("p");
-    empty.className = "empty-message";
-    empty.textContent = "Pilih tanggal pada kalender untuk melihat agenda.";
-    eventDetail.append(empty);
-  });
-monthSelect.addEventListener("change", () => {
-  currentMonth = Number(monthSelect.value);
-  selectedDate = null;
-  renderCalendar();
-  resetDetail();
-});
-
-yearSelect.addEventListener("change", () => {
-  currentYear = Number(yearSelect.value);
-  selectedDate = null;
-  renderCalendar();
-  resetDetail();
-});
+}
 
 function resetDetail() {
   eventDetail.innerHTML = "";
@@ -513,6 +471,7 @@ function resetDetail() {
   eventDetail.appendChild(empty);
 }
   renderCalendar();
+  renderEventList();
 </script>
 
 </body>
