@@ -1,3 +1,4 @@
+let idPengajuanAktif = "";
 
 <!DOCTYPE html>
 <html lang="id">
@@ -521,6 +522,8 @@ window.addEventListener("message", function (event) {
 
     hasil.append(judul, nomor, link, catatan);
 
+idPengajuanAktif = "";
+    
     hasil.scrollIntoView({ behavior: "smooth" });
 
   } else {
@@ -548,7 +551,7 @@ form.addEventListener("submit", function (e) {
   hasil.textContent =
     "Mohon tunggu. Surat sedang dibuat, jangan tutup halaman ini.";
 
-  const data = {
+  const data = { ID_PENGAJUAN: idPengajuanAktif || (idPengajuanAktif = crypto.randomUUID()),
     JENIS_SURAT: jenisSurat.value,
 
     JENIS_KETERANGAN: jenisKeterangan.value,
