@@ -486,57 +486,111 @@ document.body.appendChild(iframe);
 
 
 
-// Menerima hasil dari Apps Script
-window.addEventListener("message", function (event) {
 
-  const response = event.data;
 
-  if (!response || typeof response.success !== "boolean") return;
+// Mengecek status pengajuan melalui JSONP
+function cekStatusPengajuan(id) {
+  const waktuMulai = Date.now();
+  const batasWaktu = 120000;
 
-  // Pastikan respons sesuai dengan pengajuan yang sedang diproses.
-  if (!response.id || response.id !== idPengajuanAktif) return;
+  function periksa() {
+    if (Date.now() - waktuMulai >= batasWaktu) {
+      selesaiGagal(
+        "Proses belum terkonfirmasi. Silakan hubungi pengurus sebelum mengirim ulang."
+      );
+      return;
+    }
 
+    const callbackName =
+      "cekPengajuan_" + Date.now() + "_" +
+      Math.floor(Math.random() * 10000);
+
+    const script = document.createElement("script");
+
+    const url = new URL(APPS_SCRIPT_URL);
+    url.searchParams.set("id", id);
+    url.searchParams.set("callback", callbackName);
+    url.searchParams.set("_", Date.now());
+
+    function bersihkan() {
+      delete window[callbackName];
+      script.remove();
+    }
+
+    window[callbackName] = function(response) {
+      bersihkan();
+
+      if (!response || response.success !== true) {
+        selesaiGagal(
+          response?.message || "Gagal memeriksa status pengajuan."
+        );
+        return;
+      }
+
+      if (response.found && response.pdfUrl) {
+        tampilkanHasilPengajuan(response);
+        return;
+      }
+
+      setTimeout(periksa, 3000);
+    };
+
+    script.onerror = function() {
+      bersihkan();
+      setTimeout(periksa, 3000);
+    };
+
+    script.src = url.toString();
+    document.body.appendChild(script);
+  }
+
+  periksa();
+}
+
+// Menampilkan hasil pengajuan
+function tampilkanHasilPengajuan(response) {
   sedangMengirim = false;
   tombolKirim.disabled = false;
+  tombolKirim.textContent = "Kirim Pengajuan";
 
-  if (response.success) {
+  hasil.innerHTML = "";
 
-    hasil.innerHTML = "";
+  const judul = document.createElement("h3");
+  judul.textContent = "Pengajuan Berhasil!";
+  judul.style.color = "green";
 
-    const judul = document.createElement("h3");
-    judul.textContent = "Pengajuan Berhasil!";
-    judul.style.color = "green";
+  const nomor = document.createElement("p");
+  nomor.textContent = "Nomor Surat: " + response.nomorSurat;
 
-    const nomor = document.createElement("p");
-    nomor.textContent = "Nomor Surat: " + response.nomorSurat;
+  const link = document.createElement("a");
+  link.href = response.pdfUrl;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "Unduh Surat PDF";
+  link.style.cssText =
+    "display:inline-block;background:#198754;color:white;" +
+    "padding:12px 22px;border-radius:8px;text-decoration:none;";
 
-    const link = document.createElement("a");
-    link.href = response.pdfUrl;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = "Unduh Surat PDF";
-    link.style.cssText =
-      "display:inline-block;background:#198754;color:white;" +
-      "padding:12px 22px;border-radius:8px;text-decoration:none;";
+  const catatan = document.createElement("p");
+  catatan.textContent =
+    "Simpan tautan PDF ini. Jika hilang, hubungi pengurus Blok A.";
 
-    const catatan = document.createElement("p");
-    catatan.textContent =
-      "Simpan tautan PDF ini. Jika hilang, hubungi pengurus Blok A.";
+  hasil.append(judul, nomor, link, catatan);
 
-    hasil.append(judul, nomor, link, catatan);
+  idPengajuanAktif = "";
 
-    idPengajuanAktif = "";
+  hasil.scrollIntoView({ behavior: "smooth" });
+}
 
-    hasil.scrollIntoView({ behavior: "smooth" });
+// Menangani kegagalan pengecekan
+function selesaiGagal(pesan) {
+  sedangMengirim = false;
+  tombolKirim.disabled = false;
+  tombolKirim.textContent = "Kirim Pengajuan";
 
-  } else {
-
-    hasil.textContent =
-      "Pengajuan gagal: " + (response.message || "Terjadi kesalahan.");
-
-    hasil.style.color = "red";
-  }
-});
+  hasil.style.color = "red";
+  hasil.textContent = pesan;
+}
 
 // Mengirim data formulir ke Apps Script
 form.addEventListener("submit", function (e) {
@@ -597,29 +651,16 @@ form.addEventListener("submit", function (e) {
   });
 
   document.body.appendChild(pengirim);
-  pengirim.submit();
+pengirim.submit();
 
+// Mulai pengecekan status otomatis
+cekStatusPengajuan(idPengajuanAktif);
+  
   setTimeout(function () {
     pengirim.remove();
   }, 1000);
 
-  // Pengaman jika tidak ada respons
-  setTimeout(function () {
 
-    if (sedangMengirim) {
-
-      sedangMengirim = false;
-      tombolKirim.disabled = false;
-      tombolKirim.textContent = "Kirim Pengajuan";
-
-      hasil.style.color = "red";
-      hasil.textContent =
-        "Belum ada respons dari server. Periksa koneksi dan coba kembali. " +
-        "Jika proses mungkin sudah berhasil, hubungi pengurus sebelum mengirim ulang.";
-
-    }
-
-  }, 60000);
 
   return;
 });
@@ -643,3 +684,4 @@ function formatTanggal(tanggal) {
 
 </body>
 </html>
+
