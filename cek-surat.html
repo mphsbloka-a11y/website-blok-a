@@ -161,4 +161,93 @@
   </main>
 
 </body>
+  
+<script>
+const APPS_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbxFkV8WXDqDkrwlN6Ih9LxI5pDDCYrl3lACrCKrALLfZ54rGUEeJzg2qdrmIiJgiSI-Qw/exec";
+
+const formCekSurat = document.getElementById("formCekSurat");
+const nomorSurat = document.getElementById("nomorSurat");
+const tombolCari = document.getElementById("tombolCari");
+const hasil = document.getElementById("hasil");
+
+formCekSurat.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nomor = nomorSurat.value.trim();
+
+  if (!nomor) return;
+
+  tombolCari.disabled = true;
+  tombolCari.textContent = "Sedang Mencari...";
+  hasil.textContent = "Mohon tunggu, sedang mencari surat.";
+
+  const callbackName =
+    "cariSurat_" + Date.now() + "_" +
+    Math.floor(Math.random() * 10000);
+
+  const script = document.createElement("script");
+  const url = new URL(APPS_SCRIPT_URL);
+
+  url.searchParams.set("nomor", nomor);
+  url.searchParams.set("callback", callbackName);
+  url.searchParams.set("_", Date.now());
+
+  function selesai() {
+    delete window[callbackName];
+    script.remove();
+    tombolCari.disabled = false;
+    tombolCari.textContent = "Cari Surat";
+  }
+
+  window[callbackName] = function(response) {
+    selesai();
+
+    hasil.innerHTML = "";
+
+    if (!response || response.success !== true) {
+      hasil.className = "pesan-error";
+      hasil.textContent =
+        response?.message || "Terjadi kesalahan saat mencari surat.";
+      return;
+    }
+
+    if (!response.found || !response.pdfUrl) {
+      hasil.className = "pesan-error";
+      hasil.textContent =
+        "Nomor surat tidak ditemukan. Periksa kembali nomor surat Anda.";
+      return;
+    }
+
+    hasil.className = "pesan-sukses";
+
+    const judul = document.createElement("h3");
+    judul.textContent = "Surat Ditemukan!";
+
+    const nomorHasil = document.createElement("p");
+    nomorHasil.className = "nomor-hasil";
+    nomorHasil.textContent = response.nomorSurat;
+
+    const link = document.createElement("a");
+    link.href = response.pdfUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.className = "tombol-unduh";
+    link.textContent = "Unduh Surat PDF";
+
+    hasil.append(judul, nomorHasil, link);
+  };
+
+  script.onerror = function() {
+    selesai();
+    hasil.className = "pesan-error";
+    hasil.textContent =
+      "Tidak dapat terhubung ke server. Silakan coba kembali.";
+  };
+
+  script.src = url.toString();
+  document.body.appendChild(script);
+});
+</script>
+
 </html>
