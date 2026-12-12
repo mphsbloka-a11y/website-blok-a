@@ -254,15 +254,34 @@
 
   <div class="calendar-card">
 
-    <div class="calendar-top">
-      <h2 id="monthYear"></h2>
+    
+<div class="calendar-top">
+  <h2 id="monthYear"></h2>
 
-      <div class="navigation">
-        <button id="prevMonth">‹</button>
-        <button class="today-btn" id="todayBtn">Hari Ini</button>
-        <button id="nextMonth">›</button>
-      </div>
-    </div>
+  <div class="navigation">
+    <select id="monthSelect" aria-label="Pilih bulan">
+      <option value="0">Januari</option>
+      <option value="1">Februari</option>
+      <option value="2">Maret</option>
+      <option value="3">April</option>
+      <option value="4">Mei</option>
+      <option value="5">Juni</option>
+      <option value="6">Juli</option>
+      <option value="7">Agustus</option>
+      <option value="8">September</option>
+      <option value="9">Oktober</option>
+      <option value="10">November</option>
+      <option value="11">Desember</option>
+    </select>
+
+    <select id="yearSelect" aria-label="Pilih tahun"></select>
+
+    <button id="prevMonth">‹</button>
+    <button id="todayBtn">Hari Ini</button>
+    <button id="nextMonth">›</button>
+  </div>
+</div>
+
 
     <div class="calendar-grid" id="calendar">
     </div>
