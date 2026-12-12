@@ -396,68 +396,243 @@
     </form>
   </main>
 
-  <script>
-    const jenisSurat = document.getElementById("jenisSurat");
 
-    const pilihanKeterangan = document.getElementById("pilihanKeterangan");
-    const pilihanPengantar = document.getElementById("pilihanPengantar");
-    const fieldNIK = document.getElementById("fieldNIK");
+<script>
+const APPS_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbxFkV8WXDqDkrwlN6Ih9LxI5pDDCYrl3lACrCKrALLfZ54rGUEeJzg2qdrmIiJgiSI-Qw/exec";
 
-    const jenisKeterangan = document.getElementById("jenisKeterangan");
-    const keperluan = document.getElementById("keperluan");
-    const nik = document.getElementById("nik");
+const form = document.getElementById("formPengajuan");
 
-    const keteranganLainnya = document.getElementById("keteranganLainnya");
-    const keperluanLainnya = document.getElementById("keperluanLainnya");
+const jenisSurat = document.getElementById("jenisSurat");
+const pilihanKeterangan = document.getElementById("pilihanKeterangan");
+const pilihanPengantar = document.getElementById("pilihanPengantar");
+const fieldNIK = document.getElementById("fieldNIK");
 
-    const detailKeterangan = document.getElementById("detailKeterangan");
-    const detailKeperluan = document.getElementById("detailKeperluan");
+const jenisKeterangan = document.getElementById("jenisKeterangan");
+const keperluan = document.getElementById("keperluan");
+const nik = document.getElementById("nik");
 
-    function tampilkanField(element, tampil) {
-      element.classList.toggle("pengajuan-hidden", !tampil);
+const keteranganLainnya = document.getElementById("keteranganLainnya");
+const keperluanLainnya = document.getElementById("keperluanLainnya");
+
+const detailKeterangan = document.getElementById("detailKeterangan");
+const detailKeperluan = document.getElementById("detailKeperluan");
+
+const tombolKirim = form.querySelector('[type="submit"]');
+
+let sedangMengirim = false;
+
+function tampilkanField(element, tampil) {
+  element.classList.toggle("pengajuan-hidden", !tampil);
+}
+
+// Mengatur pilihan jenis surat
+jenisSurat.addEventListener("change", function () {
+  const pilihan = this.value;
+
+  tampilkanField(pilihanKeterangan, pilihan === "Surat Keterangan");
+  tampilkanField(pilihanPengantar, pilihan === "Surat Pengantar");
+  tampilkanField(fieldNIK, pilihan === "Surat Pengantar");
+
+  jenisKeterangan.required = pilihan === "Surat Keterangan";
+  keperluan.required = pilihan === "Surat Pengantar";
+  nik.required = pilihan === "Surat Pengantar";
+
+  if (pilihan !== "Surat Pengantar") nik.value = "";
+  if (pilihan !== "Surat Keterangan") jenisKeterangan.value = "";
+  if (pilihan !== "Surat Pengantar") keperluan.value = "";
+
+  tampilkanField(keteranganLainnya, false);
+  tampilkanField(keperluanLainnya, false);
+
+  detailKeterangan.required = false;
+  detailKeperluan.required = false;
+
+  detailKeterangan.value = "";
+  detailKeperluan.value = "";
+});
+
+jenisKeterangan.addEventListener("change", function () {
+  const lainnya = this.value === "Lainnya";
+
+  tampilkanField(keteranganLainnya, lainnya);
+  detailKeterangan.required = lainnya;
+});
+
+keperluan.addEventListener("change", function () {
+  const lainnya = this.value === "Administrasi Lainnya";
+
+  tampilkanField(keperluanLainnya, lainnya);
+  detailKeperluan.required = lainnya;
+});
+
+
+// Menyiapkan tempat menampilkan hasil
+const hasil = document.createElement("div");
+hasil.id = "hasilPengajuan";
+hasil.style.cssText =
+  "margin-top:20px;text-align:center;line-height:1.6;";
+
+form.appendChild(hasil);
+
+
+// Membuat iframe untuk menerima respons Apps Script
+const iframe = document.createElement("iframe");
+iframe.name = "frameHasilPengajuan";
+iframe.style.display = "none";
+document.body.appendChild(iframe);
+
+
+// Menerima hasil dari Apps Script
+window.addEventListener("message", function (event) {
+
+  if (event.source !== iframe.contentWindow) return;
+
+  const response = event.data;
+
+  if (!response || typeof response.success !== "boolean") return;
+
+  sedangMengirim = false;
+  tombolKirim.disabled = false;
+
+  if (response.success) {
+
+    hasil.innerHTML = "";
+
+    const judul = document.createElement("h3");
+    judul.textContent = "Pengajuan Berhasil!";
+    judul.style.color = "green";
+
+    const nomor = document.createElement("p");
+    nomor.textContent = "Nomor Surat: " + response.nomorSurat;
+
+    const link = document.createElement("a");
+    link.href = response.pdfUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Unduh Surat PDF";
+    link.style.cssText =
+      "display:inline-block;background:#198754;color:white;" +
+      "padding:12px 22px;border-radius:8px;text-decoration:none;";
+
+    const catatan = document.createElement("p");
+    catatan.textContent =
+      "Simpan tautan PDF ini. Jika hilang, hubungi pengurus Blok A.";
+
+    hasil.append(judul, nomor, link, catatan);
+
+    hasil.scrollIntoView({ behavior: "smooth" });
+
+  } else {
+
+    hasil.textContent =
+      "Pengajuan gagal: " + (response.message || "Terjadi kesalahan.");
+
+    hasil.style.color = "red";
+  }
+});
+
+
+// Mengirim data formulir ke Apps Script
+form.addEventListener("submit", function (e) {
+
+  e.preventDefault();
+
+  if (sedangMengirim) return;
+
+  sedangMengirim = true;
+  tombolKirim.disabled = true;
+  tombolKirim.textContent = "Sedang Memproses...";
+
+  hasil.style.color = "#555";
+  hasil.textContent =
+    "Mohon tunggu. Surat sedang dibuat, jangan tutup halaman ini.";
+
+  const data = {
+    JENIS_SURAT: jenisSurat.value,
+
+    JENIS_KETERANGAN: jenisKeterangan.value,
+    DETAIL_KETERANGAN: detailKeterangan.value,
+
+    KEPERLUAN: keperluan.value,
+    DETAIL_KEPERLUAN: detailKeperluan.value,
+
+    NIK: nik.value,
+    NAMA_LENGKAP: document.getElementById("nama").value,
+    TEMPAT_LAHIR: document.getElementById("tempatLahir").value,
+    TANGGAL_LAHIR: formatTanggal(
+      document.getElementById("tanggalLahir").value
+    ),
+
+    JENIS_KELAMIN: document.getElementById("jenisKelamin").value,
+    STATUS_PERKAWINAN:
+      document.getElementById("statusPerkawinan").value,
+
+    WARGA_NEGARA: document.getElementById("wargaNegara").value,
+    AGAMA: document.getElementById("agama").value,
+    ALAMAT: document.getElementById("alamat").value
+  };
+
+  // Membuat form pengiriman tersembunyi
+  const pengirim = document.createElement("form");
+  pengirim.method = "POST";
+  pengirim.action = APPS_SCRIPT_URL;
+  pengirim.target = iframe.name;
+  pengirim.style.display = "none";
+
+  Object.entries(data).forEach(function ([key, value]) {
+
+    const input = document.createElement("input");
+
+    input.type = "hidden";
+    input.name = key;
+    input.value = value || "";
+
+    pengirim.appendChild(input);
+  });
+
+  document.body.appendChild(pengirim);
+  pengirim.submit();
+
+  setTimeout(function () {
+    pengirim.remove();
+  }, 1000);
+
+  // Pengaman jika tidak ada respons
+  setTimeout(function () {
+
+    if (sedangMengirim) {
+
+      sedangMengirim = false;
+      tombolKirim.disabled = false;
+      tombolKirim.textContent = "Kirim Pengajuan";
+
+      hasil.style.color = "red";
+      hasil.textContent =
+        "Belum ada respons dari server. Periksa koneksi dan coba kembali. " +
+        "Jika proses mungkin sudah berhasil, hubungi pengurus sebelum mengirim ulang.";
+
     }
 
-    jenisSurat.addEventListener("change", function () {
-      const pilihan = this.value;
+  }, 60000);
 
-      tampilkanField(pilihanKeterangan, pilihan === "Surat Keterangan");
-      tampilkanField(pilihanPengantar, pilihan === "Surat Pengantar");
-      tampilkanField(fieldNIK, pilihan === "Surat Pengantar");
+  return;
+});
 
-      jenisKeterangan.required = pilihan === "Surat Keterangan";
-      keperluan.required = pilihan === "Surat Pengantar";
-      nik.required = pilihan === "Surat Pengantar";
 
-      if (pilihan !== "Surat Pengantar") nik.value = "";
-      if (pilihan !== "Surat Keterangan") jenisKeterangan.value = "";
-      if (pilihan !== "Surat Pengantar") keperluan.value = "";
+// Mengubah tanggal dari YYYY-MM-DD menjadi DD-MM-YYYY
+function formatTanggal(tanggal) {
 
-      tampilkanField(keteranganLainnya, false);
-      tampilkanField(keperluanLainnya, false);
-      detailKeterangan.required = false;
-      detailKeperluan.required = false;
-    });
+  if (!tanggal) return "";
 
-    jenisKeterangan.addEventListener("change", function () {
-      const lainnya = this.value === "Lainnya";
-      tampilkanField(keteranganLainnya, lainnya);
-      detailKeterangan.required = lainnya;
-    });
+  const bagian = tanggal.split("-");
 
-    keperluan.addEventListener("change", function () {
-      const lainnya = this.value === "Administrasi Lainnya";
-      tampilkanField(keperluanLainnya, lainnya);
-      detailKeperluan.required = lainnya;
-    });
+  if (bagian.length !== 3) return tanggal;
 
-    document.getElementById("formPengajuan").addEventListener("submit", function (e) {
-      e.preventDefault();
+  return bagian[2] + "-" + bagian[1] + "-" + bagian[0];
+}
+</script>
 
-      alert(
-        "Tampilan formulir sudah siap. Sistem pengiriman surat belum dihubungkan ke Apps Script."
-      );
-    });
-  </script>
 
   <script src="script.js"></script>
 
