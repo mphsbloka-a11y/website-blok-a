@@ -116,11 +116,17 @@ function tampilkanKas(data) {
       `Menampilkan ${hasil.length} transaksi.`;
   }
 
+  
   document.getElementById("filterBulan").addEventListener("change", renderTransaksi);
- document.getElementById("btnDownloadPDF").addEventListener("click", function() {
-  cetakLaporanKas(transaksi);
-});
+  document.getElementById("filterTahun").addEventListener("change", renderTransaksi);
+
+  document.getElementById("btnDownloadPDF").addEventListener("click", function() {
+    cetakLaporanKas(transaksi);
+  });
+
+  renderTransaksi();
 }
+
 
 window.tampilkanKas = tampilkanKas;
 
