@@ -131,3 +131,196 @@ scriptKas.onerror = function() {
     "<p>Gagal menghubungkan data kas. Silakan coba lagi nanti.</p>";
 };
 document.body.appendChild(scriptKas);
+
+
+function cetakLaporanKas(transaksi) {
+  const bulan = document.getElementById("filterBulan").value;
+  const tahun = document.getElementById("filterTahun").value;
+
+  const hasil = transaksi.filter(t => {
+    const tanggal = new Date(t.tanggal);
+    const cocokBulan = bulan === "" || tanggal.getMonth() == bulan;
+    const cocokTahun = tahun === "" || tanggal.getFullYear() == tahun;
+    return cocokBulan && cocokTahun;
+  });
+
+  const totalMasuk = hasil.reduce((total, t) => total + (Number(t.kasMasuk) || 0), 0);
+  const totalKeluar = hasil.reduce((total, t) => total + (Number(t.kasKeluar) || 0), 0);
+  const saldoAkhir = hasil.length
+    ? Number(hasil[hasil.length - 1].saldo) || 0
+    : 0;
+
+  const namaBulan = bulan === ""
+    ? "Semua Bulan"
+    : new Date(2026, Number(bulan)).toLocaleDateString("id-ID", { month: "long" });
+
+  const periode = tahun === ""
+    ? namaBulan
+    : `${namaBulan} ${tahun}`;
+
+  const barisTransaksi = hasil.map(t => `
+    <tr>
+      <td>${formatTanggal(t.tanggal)}</td>
+      <td>${t.keterangan || "-"}</td>
+      <td class="angka">${Number(t.kasMasuk) ? formatRupiah(t.kasMasuk) : "-"}</td>
+      <td class="angka">${Number(t.kasKeluar) ? formatRupiah(t.kasKeluar) : "-"}</td>
+      <td class="angka">${formatRupiah(t.saldo)}</td>
+    </tr>
+  `).join("");
+
+  const jendela = window.open("", "_blank");
+
+  if (!jendela) {
+    alert("Pop-up diblokir browser. Izinkan pop-up untuk mengunduh laporan.");
+    return;
+  }
+
+  jendela.document.write(`
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="UTF-8">
+      <title>Laporan Kas Blok A</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          color: #222;
+          padding: 30px;
+          font-size: 12px;
+        }
+        h1, h2, p { margin: 0; }
+        .header {
+          text-align: center;
+          border-bottom: 2px solid #173f35;
+          padding-bottom: 15px;
+          margin-bottom: 25px;
+        }
+        .header h1 {
+          font-size: 22px;
+          color: #173f35;
+          margin-bottom: 6px;
+        }
+        .header p { font-size: 12px; }
+        .periode { margin-bottom: 18px; }
+        .ringkasan {
+          display: flex;
+          gap: 12px;
+          margin-bottom: 25px;
+        }
+        .kartu {
+          flex: 1;
+          border: 1px solid #ccc;
+          padding: 12px;
+        }
+        .kartu span {
+          display: block;
+          color: #555;
+          margin-bottom: 8px;
+        }
+        .kartu strong { font-size: 14px; }
+        h2 {
+          color: #173f35;
+          font-size: 15px;
+          margin-bottom: 12px;
+        }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+        }
+        th, td {
+          border: 1px solid #ccc;
+          padding: 8px;
+          text-align: left;
+        }
+        th {
+          background: #edf3ef;
+          color: #173f35;
+        }
+        .angka { text-align: right; white-space: nowrap; }
+        .kosong { text-align: center; padding: 20px; }
+        .tanggal-cetak {
+          margin-top: 18px;
+          font-size: 11px;
+          color: #555;
+        }
+        .ttd {
+          display: flex;
+          justify-content: space-between;
+          margin-top: 65px;
+          text-align: center;
+        }
+        .ttd div { width: 40%; }
+        .ttd .nama { margin-top: 65px; }
+        @media print {
+          body { padding: 0; }
+          tr { page-break-inside: avoid; }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="header">
+        <h1>LAPORAN KAS BLOK A</h1>
+        <p>MUTIARA PURI HARMONI SEPATAN</p>
+        <p>Laporan Keuangan Lingkungan</p>
+      </div>
+
+      <p class="periode"><strong>Periode:</strong> ${periode}</p>
+
+      <h2>Ringkasan Keuangan</h2>
+      <div class="ringkasan">
+        <div class="kartu">
+          <span>Total Kas Masuk</span>
+          <strong>${formatRupiah(totalMasuk)}</strong>
+        </div>
+        <div class="kartu">
+          <span>Total Kas Keluar</span>
+          <strong>${formatRupiah(totalKeluar)}</strong>
+        </div>
+        <div class="kartu">
+          <span>Saldo Akhir</span>
+          <strong>${formatRupiah(saldoAkhir)}</strong>
+        </div>
+      </div>
+
+      <h2>Buku Besar Kas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Keterangan</th>
+            <th>Kas Masuk</th>
+            <th>Kas Keluar</th>
+            <th>Saldo</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${barisTransaksi || '<tr><td colspan="5" class="kosong">Tidak ada transaksi pada periode ini.</td></tr>'}
+        </tbody>
+      </table>
+
+      <p class="tanggal-cetak">
+        Dicetak pada: ${new Date().toLocaleDateString("id-ID")}
+      </p>
+
+      <div class="ttd">
+        <div>
+          <strong>Ketua Blok A</strong>
+          <p class="nama">(................................)</p>
+        </div>
+        <div>
+          <strong>Bendahara Blok A</strong>
+          <p class="nama">(................................)</p>
+        </div>
+      </div>
+
+      <script>
+        window.onload = function() {
+          window.print();
+        };
+      <\/script>
+    </body>
+    </html>
+  `);
+
+  jendela.document.close();
+}
