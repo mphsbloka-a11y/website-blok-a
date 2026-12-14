@@ -190,6 +190,13 @@ function cetakLaporanKas(transaksi) {
       <meta charset="UTF-8">
       <title>Laporan Kas Blok A</title>
       <style>
+      .logo-pdf {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 12px;
+}
         body {
           font-family: Arial, sans-serif;
           color: #222;
@@ -266,10 +273,16 @@ function cetakLaporanKas(transaksi) {
       </style>
     </head>
     <body>
-      <div class="header">
+     <div class="header">
+  <img
+    src="https://mphsbloka-a11y.github.io/website-blok-a/logo-blok-a.webp"
+    alt="Logo Blok A"
+    class="logo-pdf"
+  >
         <h1>LAPORAN KAS BLOK A</h1>
         <p>MUTIARA PURI HARMONI SEPATAN</p>
         <p>Laporan Keuangan Lingkungan</p>
+        <p>Mutiara Puri Harmoni Sepatan Blok A, Kelurahan Sukasari, Kecamatan Rajeg, Kabupaten Tangerang, Provinsi Banten 15540.</p>
       </div>
 
       <p class="periode"><strong>Periode:</strong> ${periode}</p>
