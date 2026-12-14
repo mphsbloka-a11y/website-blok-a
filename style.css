@@ -41,3 +41,41 @@
   font-size: 12px;
   color: #68766e;
 }
+
+
+/* ===================================
+   TAMPILAN PENGUMUMAN
+=================================== */
+
+#pengumuman .update-body {
+  width: 100%;
+}
+
+#tanggalPengumuman {
+  display: block;
+  margin-top: 8px;
+  margin-bottom: 18px;
+  color: #68766e;
+  font-size: 13px;
+}
+
+.isi-pengumuman {
+  color: #4d5b53;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.isi-pengumuman strong {
+  color: #176b4d;
+  font-weight: 700;
+}
+
+#pengumuman .update-body h3 {
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+#pengumuman {
+  scroll-margin-top: 90px;
+}
