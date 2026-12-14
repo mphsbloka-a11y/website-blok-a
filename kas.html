@@ -4,46 +4,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Informasi Kas - Blok A MPHS</title>
+  <title>Keuangan Lingkungan - Blok A MPHS</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="site-header">
-    <a class="brand" href="index.html">
-      <img class="brand-logo" src="logo-blok-a.webp"
-           alt="Logo Blok A MPHS">
+    <a class="brand" href="index.html" aria-label="Beranda Blok A">
+      <img class="brand-logo" src="logo-blok-a.webp" alt="Logo Blok A MPHS">
     </a>
 
     <button class="menu-toggle" id="menuToggle"
             aria-label="Buka menu" aria-expanded="false">☰</button>
 
-    <nav class="site-nav">
+    <nav class="main-nav" id="mainNav">
       <a href="index.html">Beranda</a>
-      <a href="index.html#pengumuman">Pengumuman</a>
-      <a href="agenda.html">Agenda</a>
+      <a href="index.html#profil">Profil</a>
+      <a href="index.html#layanan">Layanan</a>
+      <a href="index.html#informasi">Informasi</a>
       <a href="kas.html">Informasi Kas</a>
+      <a href="https://drive.google.com/drive/folders/1E5f64FaWZ4G8kEB1yQy9BRUv1AuPo3uf"
+         target="_blank" rel="noopener noreferrer">Dokumentasi</a>
     </nav>
   </header>
 
-  <main class="container">
-    <section class="page-heading">
-      <h1>Informasi Kas Blok A</h1>
-      <p>Transparansi pengelolaan kas warga Blok A MPHS.</p>
+  <main class="kas-page">
+
+    <section class="kas-hero">
+      <div class="kas-hero-inner">
+        <span class="kas-eyebrow">BLOK A · MUTIARA PURI HARMONI SEPATAN</span>
+        <h1>Keuangan Lingkungan</h1>
+        <p>Laporan kas warga Blok A</p>
+      </div>
     </section>
 
-    <section id="ringkasan-kas">
-      <h2>Ringkasan Kas</h2>
-      <p>Memuat data kas...</p>
-    </section>
+    <div class="kas-container">
 
-    <section id="buku-besar">
-      <h2>Buku Besar Kas</h2>
-      <p>Memuat transaksi...</p>
-    </section>
+      <section id="ringkasan-kas">
+        <div class="kas-section-heading">
+          <h2>Ringkasan Keuangan</h2>
+        </div>
+        <p>Memuat data kas...</p>
+      </section>
+
+      <section id="buku-besar">
+        <div class="kas-section-heading">
+          <h2>Riwayat Transaksi</h2>
+          <p>Catatan pemasukan dan pengeluaran kas lingkungan.</p>
+        </div>
+        <p>Memuat transaksi...</p>
+      </section>
+
+    </div>
+
   </main>
+
+  <footer class="kas-footer">
+    <p>Blok A · Mutiara Puri Harmoni Sepatan</p>
+  </footer>
 
   <script src="script.js"></script>
   <script src="kas.js"></script>
+
 </body>
 </html>
