@@ -101,3 +101,71 @@ if (agendaBeranda) {
 
   document.body.appendChild(script);
 }
+
+
+// ===================================
+// PENGUMUMAN OTOMATIS DARI GOOGLE SHEETS
+// ===================================
+
+const judulPengumuman = document.getElementById("judulPengumuman");
+const tanggalPengumuman = document.getElementById("tanggalPengumuman");
+const isiPengumuman = document.getElementById("isiPengumuman");
+
+if (isiPengumuman) {
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFkV8WXDqDkrwlN6Ih9LxI5pDDCYrl3lACrCKrALLfZ54rGUEeJzg2qdrmIiJgiSI-Qw/exec";
+
+  const callbackName = "pengumumanCallback";
+
+  window[callbackName] = function(response) {
+    delete window[callbackName];
+
+    if (!response || !response.success || !response.pengumuman) {
+      isiPengumuman.textContent = "Belum ada pengumuman.";
+      return;
+    }
+
+    const data = response.pengumuman;
+
+    if (judulPengumuman) {
+      judulPengumuman.textContent = data.judul;
+    }
+
+    if (tanggalPengumuman && data.tanggal) {
+      const parts = data.tanggal.split("-");
+      const bulan = [
+        "Januari", "Februari", "Maret", "April",
+        "Mei", "Juni", "Juli", "Agustus",
+        "September", "Oktober", "November", "Desember"
+      ];
+
+      tanggalPengumuman.textContent =
+        Number(parts[2]) + " " +
+        bulan[Number(parts[1]) - 1] + " " +
+        parts[0];
+    }
+
+    // Mengubah format teks WhatsApp menjadi HTML aman
+    const isiAman = document.createElement("div");
+    isiAman.textContent = data.isi || "";
+
+    let teks = isiAman.innerHTML;
+
+    teks = teks.replace(/\*(.*?)\*/g, "<strong>$1</strong>");
+    teks = teks.replace(/\n/g, "<br>");
+
+    isiPengumuman.innerHTML = teks;
+  };
+
+  const script = document.createElement("script");
+
+  script.src =
+    SCRIPT_URL + "?pengumuman=1&callback=" + callbackName;
+
+  script.onerror = function() {
+    delete window[callbackName];
+    isiPengumuman.textContent =
+      "Koneksi pengumuman gagal. Silakan coba lagi.";
+  };
+
+  document.body.appendChild(script);
+}
