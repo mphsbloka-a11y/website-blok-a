@@ -124,6 +124,7 @@
    DASHBOARD KEUANGAN BLOK A
 ================================= */
 
+
 .kas-page {
   min-height: 70vh;
   background: #f6f8f6;
@@ -134,6 +135,7 @@
   color: #ffffff;
   padding: 55px 24px 65px;
 }
+
 
 .kas-hero-inner {
   max-width: 1100px;
