@@ -46,6 +46,8 @@ function tampilkanKas(data) {
   `;
 
   const transaksi = data.transaksi || [];
+  console.log("DATA TRANSAKSI:", transaksi);
+console.log("JUMLAH TRANSAKSI:", transaksi.length);
 
  bukuBesar.innerHTML = `
     <h2>Buku Besar Kas</h2>
