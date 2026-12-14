@@ -79,3 +79,41 @@
 #pengumuman {
   scroll-margin-top: 90px;
 }
+
+
+/* ===================================
+   GALERI FOTO BERANDA
+=================================== */
+
+.galeri-beranda-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.galeri-beranda-item {
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  aspect-ratio: 4 / 3;
+  background: #edf2ee;
+}
+
+.galeri-beranda-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.galeri-beranda-item:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+  .galeri-beranda-grid {
+    gap: 7px;
+  }
+}
