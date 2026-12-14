@@ -117,3 +117,127 @@
     gap: 7px;
   }
 }
+
+
+/* ==============================
+   HALAMAN INFORMASI KAS BLOK A
+============================== */
+
+#ringkasan-kas,
+#buku-besar {
+  margin: 30px 0;
+}
+
+#ringkasan-kas h2,
+#buku-besar h2 {
+  margin-bottom: 18px;
+}
+
+.kas-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kas-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kas-card span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.kas-card strong {
+  color: #173f35;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.kas-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.kas-filter label {
+  font-weight: 600;
+}
+
+.kas-filter select {
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 14px;
+}
+
+.kas-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.kas-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+.kas-table th,
+.kas-table td {
+  padding: 13px 15px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.kas-table th {
+  background: #173f35;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.kas-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+#jumlahTransaksi {
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+  .kas-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .kas-card {
+    padding: 18px;
+  }
+
+  .kas-card strong {
+    font-size: 21px;
+  }
+
+  .kas-filter {
+    align-items: flex-start;
+  }
+
+  .kas-filter select {
+    width: 100%;
+  }
+}
