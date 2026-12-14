@@ -47,8 +47,13 @@ function tampilkanKas(data) {
 
   const transaksi = data.transaksi || [];
 
-  bukuBesar.innerHTML = `
+ bukuBesar.innerHTML = `
     <h2>Buku Besar Kas</h2>
+
+    <button type="button" id="btnDownloadPDF" class="btn-download-pdf">
+      ↓ Download Laporan PDF
+    </button>
+
     <div class="kas-filter">
       <label for="filterBulan">Bulan:</label>
       <select id="filterBulan">
