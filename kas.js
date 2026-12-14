@@ -334,9 +334,23 @@ function cetakLaporanKas(transaksi) {
         </div>
       </div>
 
-      <script>
+           <script>
         window.onload = function() {
-          window.print();
+          const logo = document.querySelector(".logo-pdf");
+
+          if (logo) {
+            if (logo.complete && logo.naturalWidth > 0) {
+              window.print();
+            } else {
+              logo.onload = () => window.print();
+              logo.onerror = () => {
+                alert("Logo gagal dimuat.");
+                window.print();
+              };
+            }
+          } else {
+            window.print();
+          }
         };
       <\/script>
     </body>
