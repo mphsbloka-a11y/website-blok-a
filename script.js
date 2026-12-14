@@ -169,3 +169,60 @@ if (isiPengumuman) {
 
   document.body.appendChild(script);
 }
+
+
+// ===================================
+// GALERI FOTO OTOMATIS DARI GOOGLE DRIVE
+// ===================================
+
+const galeriBeranda = document.getElementById("galeriBeranda");
+
+if (galeriBeranda) {
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFkV8WXDqDkrwlN6Ih9LxI5pDDCYrl3lACrCKrALLfZ54rGUEeJzg2qdrmIiJgiSI-Qw/exec";
+
+  const callbackName = "galeriBerandaCallback";
+
+  window[callbackName] = function(response) {
+    delete window[callbackName];
+
+    if (!response || !response.success || !response.foto || response.foto.length === 0) {
+      galeriBeranda.textContent = "Belum ada foto dokumentasi.";
+      return;
+    }
+
+    galeriBeranda.innerHTML = "";
+
+    const grid = document.createElement("div");
+    grid.className = "galeri-beranda-grid";
+
+    response.foto.slice(0, 4).forEach(function(foto) {
+      const link = document.createElement("a");
+      link.href = "https://drive.google.com/file/d/" + encodeURIComponent(foto.id) + "/view";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "galeri-beranda-item";
+      link.title = foto.nama;
+
+      const img = document.createElement("img");
+      img.src = foto.url;
+      img.alt = foto.nama;
+      img.loading = "lazy";
+
+      link.appendChild(img);
+      grid.appendChild(link);
+    });
+
+    galeriBeranda.appendChild(grid);
+  };
+
+  const script = document.createElement("script");
+
+  script.src = SCRIPT_URL + "?galeri=1&callback=" + callbackName;
+
+  script.onerror = function() {
+    delete window[callbackName];
+    galeriBeranda.textContent = "Galeri gagal dimuat.";
+  };
+
+  document.body.appendChild(script);
+}
