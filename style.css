@@ -119,40 +119,98 @@
 }
 
 
-/* ==============================
-   HALAMAN INFORMASI KAS BLOK A
-============================== */
+
+/* =================================
+   DASHBOARD KEUANGAN BLOK A
+================================= */
+
+.kas-page {
+  min-height: 70vh;
+  background: #f6f8f6;
+}
+
+.kas-hero {
+  background: #173f35;
+  color: #ffffff;
+  padding: 55px 24px 65px;
+}
+
+.kas-hero-inner {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.kas-eyebrow {
+  display: inline-block;
+  color: #c8dfd2;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
+}
+
+.kas-hero h1 {
+  font-size: clamp(30px, 5vw, 44px);
+  margin: 0 0 10px;
+  color: #ffffff;
+}
+
+.kas-hero p {
+  color: #d8e8df;
+  margin: 0;
+  font-size: 16px;
+}
+
+.kas-container {
+  max-width: 1100px;
+  margin: -25px auto 0;
+  padding: 0 24px 55px;
+  position: relative;
+}
 
 #ringkasan-kas,
 #buku-besar {
-  margin: 30px 0;
+  margin-bottom: 35px;
 }
 
-#ringkasan-kas h2,
-#buku-besar h2 {
-  margin-bottom: 18px;
+.kas-section-heading {
+  margin-bottom: 20px;
 }
+
+.kas-section-heading h2 {
+  color: #173f35;
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.kas-section-heading p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* KARTU RINGKASAN */
 
 .kas-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 
 .kas-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #e5eae7;
   border-radius: 14px;
-  padding: 22px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+  padding: 23px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.025);
 }
 
 .kas-card span {
   color: #64748b;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .kas-card strong {
@@ -160,6 +218,20 @@
   font-size: 23px;
   font-weight: 700;
 }
+
+.kas-card:last-child {
+  grid-column: 1 / -1;
+  background: #edf5ef;
+  border-color: #dce9df;
+  padding: 28px;
+}
+
+.kas-card:last-child strong {
+  font-size: clamp(28px, 5vw, 36px);
+  color: #173f35;
+}
+
+/* FILTER TRANSAKSI */
 
 .kas-filter {
   display: flex;
@@ -170,48 +242,55 @@
 }
 
 .kas-filter label {
+  color: #475569;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .kas-filter select {
   padding: 10px 14px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
+  border: 1px solid #dce3de;
+  border-radius: 9px;
   background: #ffffff;
+  color: #334155;
   font-size: 14px;
 }
+
+/* TABEL TRANSAKSI */
 
 .kas-table-wrapper {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
   background: #ffffff;
+  border: 1px solid #e5eae7;
+  border-radius: 13px;
 }
 
 .kas-table {
   width: 100%;
-  border-collapse: collapse;
   min-width: 750px;
-}
-
-.kas-table th,
-.kas-table td {
-  padding: 13px 15px;
-  border-bottom: 1px solid #e5e7eb;
-  text-align: left;
-  white-space: nowrap;
-  font-size: 14px;
+  border-collapse: collapse;
 }
 
 .kas-table th {
-  background: #173f35;
-  color: #ffffff;
-  font-weight: 600;
+  background: #edf3ef;
+  color: #173f35;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  padding: 15px;
+}
+
+.kas-table td {
+  color: #475569;
+  font-size: 13px;
+  padding: 15px;
+  border-top: 1px solid #edf0ee;
+  white-space: nowrap;
 }
 
 .kas-table tbody tr:hover {
-  background: #f8fafc;
+  background: #f8faf9;
 }
 
 #jumlahTransaksi {
@@ -220,24 +299,44 @@
   margin-top: 12px;
 }
 
-@media (max-width: 700px) {
+.kas-footer {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+  font-size: 13px;
+  border-top: 1px solid #e5eae7;
+  background: #ffffff;
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 650px) {
+  .kas-hero {
+    padding: 40px 20px 55px;
+  }
+
+  .kas-container {
+    padding: 0 16px 40px;
+  }
+
   .kas-cards {
     grid-template-columns: 1fr;
   }
 
-  .kas-card {
-    padding: 18px;
-  }
-
-  .kas-card strong {
-    font-size: 21px;
+  .kas-card:last-child {
+    grid-column: auto;
   }
 
   .kas-filter {
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 1fr;
   }
 
   .kas-filter select {
     width: 100%;
+  }
+
+  .kas-section-heading h2 {
+    font-size: 20px;
   }
 }
