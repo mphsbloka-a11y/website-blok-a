@@ -117,9 +117,9 @@ function tampilkanKas(data) {
   }
 
   document.getElementById("filterBulan").addEventListener("change", renderTransaksi);
-  document.getElementById("filterTahun").addEventListener("change", renderTransaksi);
-
-  renderTransaksi();
+ document.getElementById("btnDownloadPDF").addEventListener("click", function() {
+  cetakLaporanKas(transaksi);
+});
 }
 
 window.tampilkanKas = tampilkanKas;
