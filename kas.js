@@ -142,30 +142,27 @@ document.body.appendChild(scriptKas);
 
 
 
+
+f
 function cetakLaporanKas(transaksi) {
   const bulan = document.getElementById("filterBulan").value;
   const tahun = document.getElementById("filterTahun").value;
 
   const hasil = transaksi.filter(t => {
     const tanggal = new Date(t.tanggal);
-    const cocokBulan = bulan === "" || tanggal.getMonth() == bulan;
-    const cocokTahun = tahun === "" || tanggal.getFullYear() == tahun;
-    return cocokBulan && cocokTahun;
+    return (bulan === "" || tanggal.getMonth() == bulan) &&
+           (tahun === "" || tanggal.getFullYear() == tahun);
   });
 
-  const totalMasuk = hasil.reduce((total, t) => total + (Number(t.kasMasuk) || 0), 0);
-  const totalKeluar = hasil.reduce((total, t) => total + (Number(t.kasKeluar) || 0), 0);
-  const saldoAkhir = hasil.length
-    ? Number(hasil[hasil.length - 1].saldo) || 0
-    : 0;
+  const totalMasuk = hasil.reduce((s, t) => s + (Number(t.kasMasuk) || 0), 0);
+  const totalKeluar = hasil.reduce((s, t) => s + (Number(t.kasKeluar) || 0), 0);
+  const saldoAkhir = hasil.length ? Number(hasil[hasil.length - 1].saldo) || 0 : 0;
 
   const namaBulan = bulan === ""
     ? "Semua Bulan"
     : new Date(2026, Number(bulan)).toLocaleDateString("id-ID", { month: "long" });
 
-  const periode = tahun === ""
-    ? namaBulan
-    : `${namaBulan} ${tahun}`;
+  const periode = tahun === "" ? namaBulan : `${namaBulan} ${tahun}`;
 
   const barisTransaksi = hasil.map(t => `
     <tr>
@@ -180,7 +177,7 @@ function cetakLaporanKas(transaksi) {
   const jendela = window.open("", "_blank");
 
   if (!jendela) {
-    alert("Pop-up diblokir browser. Izinkan pop-up untuk mengunduh laporan.");
+    alert("Pop-up diblokir browser. Izinkan pop-up untuk mencetak laporan.");
     return;
   }
 
@@ -191,112 +188,202 @@ function cetakLaporanKas(transaksi) {
       <meta charset="UTF-8">
       <title>Laporan Kas Blok A</title>
       <style>
+        @page {
+          size: A4 landscape;
+          margin: 12mm;
+        }
+
+        * {
+          box-sizing: border-box;
+        }
+
         body {
           font-family: Arial, sans-serif;
-          color: #222;
-          padding: 30px;
+          color: #26332d;
+          font-size: 11px;
+          margin: 0;
+        }
+
+        .header {
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          border-bottom: 3px solid #173f35;
+          padding-bottom: 14px;
+          margin-bottom: 18px;
+        }
+
+        .logo-pdf {
+          width: 78px;
+          height: 78px;
+          object-fit: contain;
+          flex-shrink: 0;
+        }
+
+        .identitas h1 {
+          color: #173f35;
+          font-size: 23px;
+          margin: 0 0 5px;
+        }
+
+        .identitas p {
+          margin: 3px 0;
+          font-size: 11px;
+        }
+
+        .alamat {
+          color: #59675f;
+        }
+
+        .periode {
+          margin: 0 0 15px;
           font-size: 12px;
         }
-        h1, h2, p { margin: 0; }
-        .header {
-          text-align: center;
-          border-bottom: 2px solid #173f35;
-          padding-bottom: 15px;
-          margin-bottom: 25px;
-        }
-        .logo-pdf {
-          width: 75px;
-          height: 75px;
-          object-fit: contain;
-          display: block;
-          margin: 0 auto 12px;
-        }
-        .header h1 {
-          font-size: 22px;
+
+        h2 {
           color: #173f35;
-          margin-bottom: 6px;
+          font-size: 14px;
+          margin: 18px 0 10px;
         }
-        .header p { font-size: 12px; }
-        .periode { margin-bottom: 18px; }
+
         .ringkasan {
           display: flex;
           gap: 12px;
-          margin-bottom: 25px;
+          margin-bottom: 18px;
         }
+
         .kartu {
           flex: 1;
-          border: 1px solid #ccc;
-          padding: 12px;
+          border: 1px solid #d8e2db;
+          border-radius: 6px;
+          padding: 12px 15px;
+          background: #f5f8f5;
         }
+
         .kartu span {
           display: block;
-          color: #555;
-          margin-bottom: 8px;
+          color: #64736a;
+          margin-bottom: 7px;
+          font-size: 10px;
         }
-        .kartu strong { font-size: 14px; }
-        h2 {
+
+        .kartu strong {
+          font-size: 17px;
           color: #173f35;
-          font-size: 15px;
-          margin-bottom: 12px;
         }
+
         table {
           width: 100%;
           border-collapse: collapse;
+          table-layout: fixed;
         }
+
         th, td {
-          border: 1px solid #ccc;
-          padding: 8px;
-          text-align: left;
+          border: 1px solid #d5ddd7;
+          padding: 8px 9px;
+          vertical-align: middle;
         }
+
         th {
-          background: #edf3ef;
+          background: #eaf1ec;
           color: #173f35;
+          font-size: 10px;
+          text-align: center;
         }
-        .angka { text-align: right; white-space: nowrap; }
-        .kosong { text-align: center; padding: 20px; }
+
+        td {
+          font-size: 10px;
+        }
+
+        th:nth-child(1) { width: 17%; }
+        th:nth-child(2) { width: 29%; }
+        th:nth-child(3) { width: 18%; }
+        th:nth-child(4) { width: 18%; }
+        th:nth-child(5) { width: 18%; }
+
+        .angka {
+          text-align: right;
+          white-space: nowrap;
+        }
+
+        tbody tr:nth-child(even) {
+          background: #f7f9f7;
+        }
+
+        .kosong {
+          text-align: center;
+          padding: 15px;
+        }
+
         .tanggal-cetak {
-          margin-top: 18px;
-          font-size: 11px;
-          color: #555;
+          margin-top: 12px;
+          color: #68756d;
+          font-size: 10px;
         }
+
         .ttd {
           display: flex;
           justify-content: space-between;
-          margin-top: 65px;
+          margin-top: 35px;
           text-align: center;
+          page-break-inside: avoid;
         }
-        .ttd div { width: 40%; }
-        .ttd .nama { margin-top: 65px; }
+
+        .ttd div {
+          width: 35%;
+        }
+
+        .ttd .nama {
+          margin-top: 48px;
+          font-weight: bold;
+        }
+
         @media print {
-          body { padding: 0; }
-          tr { page-break-inside: avoid; }
+          thead {
+            display: table-header-group;
+          }
+
+          tr {
+            page-break-inside: avoid;
+          }
         }
       </style>
     </head>
+
     <body>
       <div class="header">
         <img
           src="https://mphsbloka-a11y.github.io/website-blok-a/logo-blok-a.webp"
-          alt="Logo Blok A"
           class="logo-pdf"
+          alt="Logo Blok A"
         >
-        <h1>LAPORAN KAS BLOK A</h1>
-        <p>MUTIARA PURI HARMONI SEPATAN</p>
-        <p>Laporan Keuangan Lingkungan</p>
+
+        <div class="identitas">
+          <h1>LAPORAN KAS BLOK A</h1>
+          <p><strong>MUTIARA PURI HARMONI SEPATAN</strong></p>
+          <p>Laporan Keuangan Lingkungan</p>
+          <p class="alamat">
+            Mutiara Puri Harmoni Sepatan Blok A, Kelurahan Sukasari,
+            Kecamatan Rajeg, Kabupaten Tangerang, Provinsi Banten 15540.
+          </p>
+        </div>
       </div>
 
       <p class="periode"><strong>Periode:</strong> ${periode}</p>
 
       <h2>Ringkasan Keuangan</h2>
+
       <div class="ringkasan">
         <div class="kartu">
           <span>Total Kas Masuk</span>
           <strong>${formatRupiah(totalMasuk)}</strong>
         </div>
+
         <div class="kartu">
           <span>Total Kas Keluar</span>
           <strong>${formatRupiah(totalKeluar)}</strong>
         </div>
+
         <div class="kartu">
           <span>Saldo Akhir</span>
           <strong>${formatRupiah(saldoAkhir)}</strong>
@@ -304,6 +391,7 @@ function cetakLaporanKas(transaksi) {
       </div>
 
       <h2>Buku Besar Kas</h2>
+
       <table>
         <thead>
           <tr>
@@ -328,6 +416,7 @@ function cetakLaporanKas(transaksi) {
           <strong>Ketua Blok A</strong>
           <p class="nama">(................................)</p>
         </div>
+
         <div>
           <strong>Bendahara Blok A</strong>
           <p class="nama">(................................)</p>
