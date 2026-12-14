@@ -190,12 +190,27 @@ function cetakLaporanKas(transaksi) {
       <meta charset="UTF-8">
       <title>Laporan Kas Blok A</title>
       <style>
-      .logo-pdf {
-  width: 75px;
-  height: 75px;
+     .logo-pdf {
+  width: 90px;
+  height: 90px;
   object-fit: contain;
-  display: block;
-  margin: 0 auto 12px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border-bottom: 2px solid #173f35;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.header-text {
+  flex: 1;
 }
         body {
           font-family: Arial, sans-serif;
@@ -204,12 +219,7 @@ function cetakLaporanKas(transaksi) {
           font-size: 12px;
         }
         h1, h2, p { margin: 0; }
-        .header {
-          text-align: center;
-          border-bottom: 2px solid #173f35;
-          padding-bottom: 15px;
-          margin-bottom: 25px;
-        }
+        
         .header h1 {
           font-size: 22px;
           color: #173f35;
@@ -279,11 +289,14 @@ function cetakLaporanKas(transaksi) {
     alt="Logo Blok A"
     class="logo-pdf"
   >
-        <h1>LAPORAN KAS BLOK A</h1>
-        <p>MUTIARA PURI HARMONI SEPATAN</p>
-        <p>Laporan Keuangan Lingkungan</p>
-        <p>Mutiara Puri Harmoni Sepatan Blok A, Kelurahan Sukasari, Kecamatan Rajeg, Kabupaten Tangerang, Provinsi Banten 15540.</p>
-      </div>
+
+  <div class="header-text">
+    <h1>LAPORAN KAS BLOK A</h1>
+    <p>MUTIARA PURI HARMONI SEPATAN</p>
+    <p>Laporan Keuangan Lingkungan</p>
+    <p>Mutiara Puri Harmoni Sepatan Blok A, Kelurahan Sukasari, Kecamatan Rajeg, Kabupaten Tangerang, Provinsi Banten 15540.</p>
+  </div>
+</div>
 
       <p class="periode"><strong>Periode:</strong> ${periode}</p>
 
