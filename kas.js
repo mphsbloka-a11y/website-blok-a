@@ -190,114 +190,60 @@ function cetakLaporanKas(transaksi) {
       <meta charset="UTF-8">
       <title>Laporan Kas Blok A</title>
       <style>
-     .logo-pdf {
-  width: 90px;
-  height: 90px;
-  object-fit: contain;
-  flex-shrink: 0;
-  margin: 0;
+     .kop-pdf {
+  width: 100%;
+  border-collapse: collapse;
+  border-bottom: 2px solid #173f35;
+  margin-bottom: 25px;
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  border-bottom: 2px solid #173f35;
-  padding-bottom: 15px;
-  margin-bottom: 25px;
+.kop-pdf td {
+  border: none;
+  padding: 0 0 15px;
+  vertical-align: middle;
+}
+
+.kop-pdf .kop-logo {
+  width: 110px;
   text-align: left;
 }
 
-.header-text {
-  flex: 1;
+.logo-pdf {
+  display: block;
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
 }
-        body {
-          font-family: Arial, sans-serif;
-          color: #222;
-          padding: 30px;
-          font-size: 12px;
-        }
-        h1, h2, p { margin: 0; }
-        
-        .header h1 {
-          font-size: 22px;
-          color: #173f35;
-          margin-bottom: 6px;
-        }
-        .header p { font-size: 12px; }
-        .periode { margin-bottom: 18px; }
-        .ringkasan {
-          display: flex;
-          gap: 12px;
-          margin-bottom: 25px;
-        }
-        .kartu {
-          flex: 1;
-          border: 1px solid #ccc;
-          padding: 12px;
-        }
-        .kartu span {
-          display: block;
-          color: #555;
-          margin-bottom: 8px;
-        }
-        .kartu strong { font-size: 14px; }
-        h2 {
-          color: #173f35;
-          font-size: 15px;
-          margin-bottom: 12px;
-        }
-        table {
-          width: 100%;
-          border-collapse: collapse;
-        }
-        th, td {
-          border: 1px solid #ccc;
-          padding: 8px;
-          text-align: left;
-        }
-        th {
-          background: #edf3ef;
-          color: #173f35;
-        }
-        .angka { text-align: right; white-space: nowrap; }
-        .kosong { text-align: center; padding: 20px; }
-        .tanggal-cetak {
-          margin-top: 18px;
-          font-size: 11px;
-          color: #555;
-        }
-        .ttd {
-          display: flex;
-          justify-content: space-between;
-          margin-top: 65px;
-          text-align: center;
-        }
-        .ttd div { width: 40%; }
-        .ttd .nama { margin-top: 65px; }
-        @media print {
-          body { padding: 0; }
-          tr { page-break-inside: avoid; }
-        }
+
+.kop-pdf .kop-text {
+  text-align: left;
+}
+
+.kop-pdf .kop-text h1,
+.kop-pdf .kop-text p {
+  text-align: left;
+  margin: 0 0 5px;
+}
       </style>
     </head>
-    <body>
-     <div class="header">
-  <img
-    src="https://mphsbloka-a11y.github.io/website-blok-a/logo-blok-a.webp"
-    alt="Logo Blok A"
-    class="logo-pdf"
-  >
-
-  <div class="header-text">
-    <h1>LAPORAN KAS BLOK A</h1>
-    <p>MUTIARA PURI HARMONI SEPATAN</p>
-    <p>Laporan Keuangan Lingkungan</p>
-    <p>Mutiara Puri Harmoni Sepatan Blok A, Kelurahan Sukasari, Kecamatan Rajeg, Kabupaten Tangerang, Provinsi Banten 15540.</p>
-  </div>
-</div>
-
+<body>
+  <table class="kop-pdf">
+    <tr>
+      <td class="kop-logo">
+        <img
+          src="https://mphsbloka-a11y.github.io/website-blok-a/logo-blok-a.webp"
+          alt="Logo Blok A"
+          class="logo-pdf"
+        >
+      </td>
+      <td class="kop-text">
+        <h1>LAPORAN KAS BLOK A</h1>
+        <p>MUTIARA PURI HARMONI SEPATAN</p>
+        <p>Laporan Keuangan Lingkungan</p>
+        <p>Mutiara Puri Harmoni Sepatan Blok A, Kelurahan Sukasari, Kecamatan Rajeg, Kabupaten Tangerang, Provinsi Banten 15540.</p>
+      </td>
+    </tr>
+  </table>
       <p class="periode"><strong>Periode:</strong> ${periode}</p>
 
       <h2>Ringkasan Keuangan</h2>
